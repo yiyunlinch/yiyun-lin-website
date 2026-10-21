@@ -10,7 +10,12 @@ if (!item.value) {
   throw createError({ statusCode: 404, statusMessage: 'Not found', fatal: true })
 }
 
-useHead({ title: () => `${item.value?.title} — YIYUN LIN` })
+useHead(() => ({
+  title: `${item.value?.title} — YIYUN LIN`,
+  meta: item.value?.slug === 'seen-by-others'
+    ? [{ name: 'robots', content: 'noindex, nofollow' }]
+    : [],
+}))
 
 // 视频 / 图片最多用到屏幕底部往上 40px，整个作品在第一屏里就能看完
 // （最少 360px 高，文字很多的页面才需要往下滚一点）
@@ -46,9 +51,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', fit))
             <a :href="link.href" target="_blank" rel="noopener">{{ link.label }} ↗</a>
           </li>
         </ul>
-        <p v-if="part.text" class="text">{{ part.text }}</p>
+        <p v-if="part.text || part.credit" class="text">
+          {{ part.text }}<template v-if="part.text && part.credit"> · </template>
+          <a v-if="part.credit" class="credit-link" :href="part.credit.href" target="_blank" rel="noopener noreferrer">{{ part.credit.label }} ↗</a>
+        </p>
         <!-- row：图片从左到右排成一条，一样高，左右滑动 -->
-        <FilmStrip v-if="part.row" :media="part.media" :title="part.title" />
+        <FilmStrip v-if="part.row" :media="part.media" :title="part.title" :compact="part.compact" />
         <!-- 第一段的视频放进第一屏；后面的视频和第一个一样宽 -->
         <MediaViewer
           v-else-if="part.media.length"
@@ -278,6 +286,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', fit))
   margin: 16px 0 0;
   font-size: var(--small);
   line-height: 1.7;
+}
+
+.credit-link {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+
+.credit-link:hover {
+  opacity: 0.7;
 }
 
 .links {

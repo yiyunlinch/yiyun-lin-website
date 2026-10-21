@@ -50,9 +50,11 @@ export interface Part {
   year?: string
   place?: string
   text?: string
+  credit?: { label: string, href: string }
   media: Media[]
   captionCenter?: boolean // 小字放在图片正下方居中（竖的图片用）
   row?: boolean // true = 图片从左到右排开，一样高（不用左右切换的窗口）
+  compact?: boolean // 横排图片紧贴，说明宽度收窄
   links?: { label: string, href: string }[]
 }
 
@@ -314,15 +316,26 @@ export const items: ArchiveItem[] = [
     media: [],
     parts: [
       {
+        title: 'WEDDING PHOTOS',
+        text: 'After seven years of marriage',
+        credit: { label: 'Photos by Linher', href: 'https://www.linherwedding.com/' },
+        row: true,
+        media: Array.from({ length: 63 }, (_, index) => ({
+          type: 'image' as const,
+          src: `/photo/wedding/wedding-${String(index + 1).padStart(2, '0')}.webp`,
+          alt: `Wedding photo ${index + 1}`,
+        })),
+      },
+      {
         title: 'PORTRAIT',
         place: '',
-        // 一个窗口里左右切换：先看画，往右是照片；两张一样高，宽度按各自比例
+        row: true,
+        compact: true,
         media: [
           { type: 'image', src: '/photo/experience/antoni-santin.jpg', alt: 'Oil portrait of Yiyun Lin standing between stacks of books, by Antoni Santin', caption: 'Portrait of me, 229 × 117 cm, oil on canvas by Antoni Santin, 2013' },
           { type: 'image', src: '/photo/experience/no-bra.jpg', alt: 'Photo of Yiyun Lin for No Bra Day', caption: 'Photographed for No Bra Day, Breast Cancer Awareness Month, 2013' },
           { type: 'image', src: '/photo/experience/linqin.jpg', alt: 'Painting of Lin Qin and Yiyun Lin by Lin Qin', caption: 'My grandfather Lin Qin painted the two of us. Exhibition “Shoujing Danqing · Lin Qin”, 2014\n我的爷爷林禽画的他和我。展览《守静丹青·林禽》，2014' },
         ],
-        captionCenter: true,
       },
       {
         title: 'ROOTS & ROUTES',

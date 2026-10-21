@@ -2,7 +2,7 @@
 // 一条胶片：图片从左到右排成一行，一样高，左右滑动；两边有 ← → 箭头（和 MENU ↗ 一样的字），点一下滑一张
 import type { Media } from '~/data/archive'
 
-defineProps<{ media: Media[], title: string }>()
+defineProps<{ media: Media[], title: string, compact?: boolean }>()
 
 const strip = ref<HTMLElement>()
 const canLeft = ref(false)
@@ -20,11 +20,11 @@ function update() {
 function go(step: number) {
   const el = strip.value
   if (!el) return
-  const imgs = [...el.querySelectorAll('img')]
+  const slides = [...el.querySelectorAll<HTMLElement>('.slide')]
   const x = el.scrollLeft
   const target = step > 0
-    ? imgs.find(img => img.offsetLeft > x + 2)
-    : imgs.reverse().find(img => img.offsetLeft < x - 2)
+    ? slides.find(slide => slide.offsetLeft > x + 2)
+    : slides.reverse().find(slide => slide.offsetLeft < x - 2)
   el.scrollTo({ left: target ? target.offsetLeft : (step > 0 ? el.scrollWidth : 0), behavior: 'smooth' })
 }
 
@@ -36,9 +36,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', update))
 </script>
 
 <template>
-  <div class="film">
+  <div class="film" :class="{ compact }">
     <div ref="strip" class="strip" @scroll.passive="update">
-      <img v-for="m in media" :key="m.src" :src="m.src" :alt="m.alt ?? title" @load="update">
+      <figure v-for="m in media" :key="m.src" class="slide">
+        <img :src="m.src" :alt="m.alt ?? title" @load="update">
+        <figcaption v-if="m.caption" class="caption">{{ m.caption }}</figcaption>
+      </figure>
     </div>
     <button v-show="canLeft" class="arrow left" aria-label="Previous" @click="go(-1)">←</button>
     <button v-show="canRight" class="arrow right" aria-label="Next" @click="go(1)">→</button>
@@ -60,17 +63,45 @@ onBeforeUnmount(() => window.removeEventListener('resize', update))
   scrollbar-color: #444 transparent;
 }
 
-/* 高度是普通画框的 70%（画框高 = 宽 × 9/16，最多 100vh - 220px） */
-.strip img {
-  display: block;
+.slide {
   flex: none;
+  width: max-content;
+  max-width: min(80vw, 420px);
+  margin: 0;
+}
+
+.compact .strip {
+  gap: 16px;
+}
+
+.compact .slide {
+  width: max-content;
+  max-width: none;
+}
+
+.compact .caption {
+  width: min(210px, 50vw);
+}
+
+/* 高度是普通画框的 70%（画框高 = 宽 × 9/16，最多 100vh - 220px） */
+.slide img {
+  display: block;
   width: auto;
   height: calc(0.7 * min(100cqw * 9 / 16, 100vh - 220px));
 }
 
+.caption {
+  max-width: 100%;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
 /* 手机：屏幕窄，图片高一点（画框宽的 70%） */
 @media (max-width: 899px) {
-  .strip img {
+  .slide img {
     height: 70cqw;
   }
 }
