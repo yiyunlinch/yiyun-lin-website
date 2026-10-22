@@ -66,7 +66,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', update))
 .slide {
   flex: none;
   width: max-content;
-  max-width: min(80vw, 420px);
   margin: 0;
 }
 
@@ -87,11 +86,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', update))
 .slide img {
   display: block;
   width: auto;
+  max-width: none;
   height: calc(0.7 * min(100cqw * 9 / 16, 100vh - 220px));
 }
 
 .caption {
-  max-width: 100%;
+  max-width: min(80vw, 420px);
   margin: 10px 0 0;
   color: var(--muted);
   font-size: var(--small);
