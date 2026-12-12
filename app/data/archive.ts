@@ -167,6 +167,31 @@ export const items: ArchiveItem[] = [
 
   // ---------- INTERACTIONS ----------
   {
+    slug: 'gesture-gallery',
+    number: '22',
+    category: 'interactions',
+    label: 'Interaction Designer',
+    title: 'GESTURE GALLERY',
+    year: '2026',
+    role: 'Interaction Designer',
+    cover: '/photo/22gesture-gallery-poster.jpg',
+    coverVideo: '/photo/22gesture-gallery.mp4', // 动态封面：屏幕录像去掉前后 10 秒和顶部黑边，静音循环
+    media: [],
+    parts: [
+      {
+        title: 'GESTURE GALLERY',
+        year: '2026',
+        text: 'An interactive art gallery inside a real picture frame. Paintings by my beloved grandfather Lin Qin.',
+        media: [{ type: 'video', src: '/photo/22gesture-gallery.mp4', poster: '/photo/22gesture-gallery-poster.jpg', alt: 'Gesture Gallery' }],
+      },
+      {
+        title: 'MAKING OF',
+        text: 'Hand tracking with MediaPipe, built in TouchDesigner.',
+        media: [{ type: 'video', src: '/photo/22gesture-gallery-making.mp4', poster: '/photo/22gesture-gallery-making-poster.jpg', alt: 'Making of Gesture Gallery' }],
+      },
+    ],
+  },
+  {
     slug: 'story-website',
     number: '03',
     category: 'interactions',
